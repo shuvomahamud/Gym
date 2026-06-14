@@ -1,0 +1,10 @@
+{
+  "name": "fitness-dumbbell-guide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static dumbbell workout guide with embedded exercise videos.",
+  "scripts": {
+    "dev": "npx --yes serve .",
+    "check": "node -e \"const fs=require('node:fs');const html=fs.readFileSync('index.html','utf8');const embeds=html.match(/https:\\/\\/www\\.youtube-nocookie\\.com\\/embed\\/[A-Za-z0-9_-]{11}\\?rel=0/g)||[];if(embeds.length!==16)throw new Error('Expected 16 YouTube embeds, found '+embeds.length);console.log('Static check passed: '+embeds.length+' YouTube embeds found.');\""
+  }
+}
