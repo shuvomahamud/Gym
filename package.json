@@ -2,9 +2,9 @@
   "name": "fitness-dumbbell-guide",
   "version": "1.0.0",
   "private": true,
-  "description": "Static dumbbell workout guide with embedded exercise videos.",
+  "description": "Static dumbbell workout guide with circular queue and guided session timers.",
   "scripts": {
     "dev": "npx --yes serve .",
-    "check": "node -e \"const fs=require('node:fs');const html=fs.readFileSync('index.html','utf8');const embeds=html.match(/https:\\/\\/www\\.youtube-nocookie\\.com\\/embed\\/[A-Za-z0-9_-]{11}\\?rel=0/g)||[];if(embeds.length!==19)throw new Error('Expected 19 YouTube embeds, found '+embeds.length);['id=\\\"today\\\"','id=\\\"todayMount\\\"','weekdayPlans','data-today-key','const storageKey=','todayFloatCount'].forEach(s=>{if(!html.includes(s))throw new Error('Missing Today feature marker: '+s)});console.log('Static check passed: '+embeds.length+' YouTube embeds and Today workflow markers found.');\""
+    "check": "node -e \"const fs=require('node:fs');const html=fs.readFileSync('index.html','utf8');const embeds=html.match(/https:\\/\\/www\\.youtube-nocookie\\.com\\/embed\\/[A-Za-z0-9_-]{11}\\?rel=0/g)||[];if(embeds.length!==16)throw new Error('Expected 16 YouTube embeds, found '+embeds.length);['id=\\\"today\\\"','id=\\\"todayMount\\\"','gym-queue-v1','queueIndex','Start session','Skip interval','Rest today','Mark day complete','todayFloatCount','sessionPhase'].forEach(s=>{if(!html.includes(s))throw new Error('Missing queue/timer marker: '+s)});console.log('Static check passed: '+embeds.length+' YouTube embeds and circular queue markers found.');\""
   }
 }
